@@ -16,10 +16,22 @@ Built as a full-stack learning / portfolio ecommerce app you can clone, run loca
 | API | https://ferilo.onrender.com |
 | Health | https://ferilo.onrender.com/api/v1/health |
 
-**Notes**
+### Live demo FAQ
 
-- Free Render / Neon tiers can sleep. The first visit may take 30–60 seconds. The UI shows **Offline preview — connecting…** until the API wakes, then **Live from database**.
-- `CLIENT_URL` on Render must be exactly `https://ferilo.pages.dev` (no trailing slash).
+**Why does the badge say “Offline preview — connecting…”?**
+
+The demo shows sample data while it waits for the API. Render and Neon can go to sleep between visits, so the first load can take 30–60 seconds. The home page retries every 30 seconds. Look for **Live from database** when the connection succeeds.
+
+**When should I refresh?**
+
+If the badge still says **Offline preview** after a minute, open the [health endpoint](https://ferilo.onrender.com/api/v1/health). Check `data.database` in the response. If it says `connected`, hard-refresh the demo with Ctrl+Shift+R (Cmd+Shift+R on Mac). If it says `disconnected`, the API is up but the database is unavailable. Give it a little longer and check again.
+
+**Why is my own deployment stuck in preview?**
+
+- On Render, set `CLIENT_URL` to the exact website origin, such as `https://ferilo.pages.dev`. A trailing slash causes a CORS mismatch.
+- On Cloudflare Pages, set `VITE_API_URL` to the API origin (for example, `https://ferilo.onrender.com`) **at build time**. Rebuild and redeploy after changing it.
+
+See the [deployment guide](docs/deployment.md) for the full setup and troubleshooting checklist.
 
 ## Demo accounts
 
